@@ -789,7 +789,7 @@ def _write_env_file(updates: dict):
 KNOWN_AGENTS = [
     "orchestrator", "scheduler", "predictor",
     "trader-equity", "trader-options", "options-monitor",
-    "scraper-ovtlyr", "scraper-wsb", "scraper-seekalpha",
+    "scraper-ovtlyr", "scraper-wsb", "scraper-seekalpha", "scraper-assetfeed",
     "scraper-etf-flows", "scraper-macro-regime", "scraper-news", "scraper-eodhd-news",
     "scraper-finnhub-insider",
     "aggregator", "review-agent", "broker-gateway", "directive-agent",
@@ -810,6 +810,7 @@ CONTAINER_MAP = {
     "scraper-ovtlyr":  "ot-scraper-ovtlyr",
     "scraper-wsb":     "ot-scraper-wsb",
     "scraper-seekalpha":"ot-scraper-seekalpha",
+    "scraper-assetfeed":        "ot-scraper-assetfeed",
     "scraper-etf-flows":        "ot-scraper-etf-flows",
     "scraper-macro-regime":     "ot-scraper-macro-regime",
     "scraper-news":             "ot-scraper-news",

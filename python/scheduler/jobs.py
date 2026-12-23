@@ -114,6 +114,7 @@ async def job_scrape_sentiment(redis: aioredis.Redis):
     await trigger(redis, "scrape_wsb",       {"source": "wsb"})
     await trigger(redis, "scrape_seekalpha", {"source": "seekalpha"})
     await trigger(redis, "scrape_yahoo",     {"source": "yahoo"})
+    await trigger(redis, "scrape_assetfeed", {"source": "assetfeed"})
 
 
 @tracked

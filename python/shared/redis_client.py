@@ -39,6 +39,7 @@ GROUPS = {
     "scraper-ovtlyr":     "scraper-ovtlyr-group",
     "scraper-wsb":        "scraper-wsb-group",
     "scraper-seekalpha":  "scraper-seekalpha-group",
+    "scraper-assetfeed":  "scraper-assetfeed-group",
     "scraper-news":             "scraper-news-group",
     "scraper-etf-flows":        "scraper-etf-flows-group",
     "scraper-macro-regime":     "scraper-macro-regime-group",

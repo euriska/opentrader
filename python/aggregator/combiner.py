@@ -72,6 +72,15 @@ def build_intelligence(
     intel.social_momentum  = _compute_momentum(wsb_mentions)
     intel.sources          = sources
 
+    # ── AssetFeed: shown in the summary, not scored ──────────────────────────
+    af = sentiment_data.get("assetfeed") or {}
+    if af.get("mention_count"):
+        intel.assetfeed_mentions      = int(af["mention_count"])
+        intel.assetfeed_mentions_date = af.get("mention_date")
+    if af.get("index_value"):
+        intel.assetfeed_index      = int(af["index_value"])
+        intel.assetfeed_index_date = af.get("index_date")
+
     # ── Dividends ─────────────────────────────────────────────────────────────
     div = massive_data.get("dividend", {})
     if div:
@@ -198,6 +207,14 @@ def _build_summary(intel: TickerIntelligence) -> str:
 
     if intel.social_mentions >= 3:
         parts.append(f"WSB {intel.social_mentions} mentions")
+
+    af = []
+    if intel.assetfeed_mentions is not None:
+        af.append(f"{intel.assetfeed_mentions} mentions on {intel.assetfeed_mentions_date}")
+    if intel.assetfeed_index is not None:
+        af.append(f"sentiment index {intel.assetfeed_index}/100 on {intel.assetfeed_index_date}")
+    if af:
+        parts.append("AssetFeed: " + ", ".join(af))
 
     if intel.uw_flow_signal != "neutral" and intel.uw_total_alerts > 0:
         net_m = intel.uw_net_premium / 1_000_000

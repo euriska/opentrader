@@ -25,6 +25,12 @@ class TickerIntelligence:
     social_sentiment: float      = 0.0
     social_momentum:  str        = "flat"    # rising | falling | flat
 
+    # ── AssetFeed (informational; not part of the scores above) ──────────────
+    assetfeed_mentions:      Optional[int] = None  # mentions on that day
+    assetfeed_mentions_date: Optional[str] = None
+    assetfeed_index:         Optional[int] = None  # 0 very bearish → 100 very bullish
+    assetfeed_index_date:    Optional[str] = None
+
     # ── Analyst ratings (yfinance) ────────────────────────────────────────────
     analyst_consensus:    str    = "none"    # strong_buy|buy|hold|sell|strong_sell|none
     analyst_buy_pct:      float  = 0.0       # fraction of analysts rated buy or better
