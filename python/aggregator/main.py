@@ -96,6 +96,11 @@ class AggregatorAgent(BaseAgent):
         if not ticker:
             return
         key = f"aggregator:sentiment:{ticker}"
+        if source == "assetfeed":
+            # Dated daily values with their own fields; no -1..1 score to default to 0.
+            await self.redis.hset(key, source, json.dumps(data))
+            await self.redis.expire(key, SENTIMENT_TTL)
+            return
         await self.redis.hset(key, source, json.dumps({
             "mention_count":   data.get("mention_count", "1"),
             "sentiment_score": data.get("sentiment_score", "0.0"),
@@ -155,6 +160,9 @@ class AggregatorAgent(BaseAgent):
         for source, raw in sentiment_raw.items():
             try:
                 d = json.loads(raw)
+                if source == "assetfeed":
+                    sentiment_data[source] = d
+                    continue
                 sentiment_data[source] = {
                     "mention_count":   int(d.get("mention_count", 1)),
                     "sentiment_score": float(d.get("sentiment_score", 0.0)),

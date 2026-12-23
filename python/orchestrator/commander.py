@@ -32,6 +32,7 @@ CONTAINER_MAP = {
     "scraper-ovtlyr":   "ot-scraper-ovtlyr",
     "scraper-wsb":      "ot-scraper-wsb",
     "scraper-seekalpha":"ot-scraper-seekalpha",
+    "scraper-assetfeed":"ot-scraper-assetfeed",
     "aggregator":       "ot-aggregator",
     "review-agent":     "ot-review-agent",
     "broker-gateway":   "ot-broker-gateway",

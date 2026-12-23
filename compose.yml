@@ -315,6 +315,24 @@ services:
       redis:
         condition: service_healthy
 
+  scraper-assetfeed:
+    build:
+      context: ./python
+      dockerfile: Dockerfile
+    container_name: ot-scraper-assetfeed
+    restart: unless-stopped
+    command: python -m scrapers.assetfeed.main
+    environment:
+      REDIS_URL: redis://ot-redis:6379
+      SERVICE_NAME: scraper-assetfeed
+    env_file: [.env]
+    volumes:
+      - ./logs/python:/app/logs
+    networks: [trading-net]
+    depends_on:
+      redis:
+        condition: service_healthy
+
   risk-clustering:
     build:
       context: ./python
